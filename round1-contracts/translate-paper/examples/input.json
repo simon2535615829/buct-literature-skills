@@ -1,0 +1,28 @@
+{
+  "case_id": "example-translation",
+  "glossary": {
+    "drift": {
+      "target": "漂移",
+      "basis": "原文使用漂移描述随时间变化的读数"
+    }
+  },
+  "source_blocks": [
+    {
+      "id": "p1",
+      "locator": "Example, Results ¶1",
+      "text": "The drift did not exceed 2 mm [3].",
+      "terms": [
+        "drift"
+      ],
+      "protect": [
+        "[3]"
+      ]
+    }
+  ],
+  "translations": [
+    {
+      "id": "p1",
+      "text": "漂移未超过 2 mm [3]。"
+    }
+  ]
+}
