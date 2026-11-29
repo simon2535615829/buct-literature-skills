@@ -22,7 +22,18 @@ python /skills/weekly-skill/scripts/read_page.py /app/work/original-layout.json
 python /skills/weekly-skill/scripts/read_page.py /app/work/original-layout.json 2
 ```
 
-同页含双栏正文和通栏图注时，提取器先检测整页栏线；整页不成立时再从有垂直间隔或表格边界的局部文字带中寻找反复出现的栏隙。局部栏线记在该页的 `column_regions` 中。引用时保留页码和行号（例如 `p2-l3`）；需要精确位置时回查同一行的 `bbox` 或原始词框。栏隙证据不足、图中文字异常或跨页接续不清时，结合原页核对。
+### 从页索引核对扫描细节
+
+确定物理页和出处后，先把已确认的答案、页码及图表名写入题面指定的最终文件，后续在这份答案上补充。对于 JSON 交付，可以将当前完整草稿从标准输入传给 `scripts/save_result.py 输出路径`，它会校验 JSON，再原子替换该文件。尚未识读的字段按题面标明，渲染失败时仍交付已确认部分。
+
+看页或放大局部直接用下面的 pdfplumber 入口。把示例页码和坐标换成索引中的物理页和该页的 `bbox`。坐标单位是 PDF 点，从页面左上角量起，依次为左、上、右、下。对图表细节，选择包含目标数值及其行列标题或注释的局部。两条命令是整页和局部两种用法，每次查看一张。
+
+```sh
+python /skills/weekly-skill/scripts/render_page.py /input/paper.pdf 2
+python /skills/weekly-skill/scripts/render_page.py /input/paper.pdf 2 --bbox 40 80 300 220 --dpi 360
+```
+
+成功会生成工作区 PNG 并打印 `SHOW_IMAGE 路径`，使用环境的图像查看工具读取它。读出新信息就更新最终答案。原始词框、图像区域与 `column_regions` 保留在版面文件里，可与局部图互相核对。
 
 ### 交付原始坐标与附件清单
 
