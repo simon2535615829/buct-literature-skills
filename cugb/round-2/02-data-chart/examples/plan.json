@@ -1,0 +1,11 @@
+{
+  "csv": "measure.csv",
+  "kind": "bar",
+  "x": "group",
+  "y": "value_mm",
+  "error": "sd_mm",
+  "error_definition": "Error bars: one supplied SD",
+  "xlabel": "Instrument",
+  "ylabel": "Offset (mm)",
+  "title": "Offsets under dry conditions"
+}
