@@ -1,0 +1,49 @@
+{
+  "case_id": "sample-note",
+  "sections": [
+    "Results"
+  ],
+  "required_fields": [
+    "结果",
+    "限制"
+  ],
+  "summary": [
+    {
+      "text": "室内测得误差中位数为 2 mm。",
+      "notes": [
+        "N1"
+      ]
+    }
+  ],
+  "evidence": [
+    {
+      "id": "E1",
+      "file": "source.txt",
+      "lines": [
+        1,
+        1
+      ],
+      "quote": "Median indoor error was 2 mm.",
+      "locator": "Example, Results ¶1"
+    }
+  ],
+  "notes": [
+    {
+      "id": "N1",
+      "section": "Results",
+      "field": "结果",
+      "text": "室内误差中位数为 2 mm。",
+      "evidence": [
+        "E1"
+      ]
+    },
+    {
+      "id": "N2",
+      "section": "Results",
+      "field": "限制",
+      "text": "本段未提供室外测量。",
+      "state": "unreported",
+      "searched": "给定 Results ¶1 全段"
+    }
+  ]
+}
