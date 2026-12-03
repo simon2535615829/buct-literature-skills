@@ -60,24 +60,9 @@ def export(source, out):
     result = {"source": source.name, "viewBox": root.get("viewBox"),
               "editable_text_count": len(list(root.iter(f"{{{SVG}}}text"))),
               "named_objects": list(elements), "exports": []}
-    for fmt in ("pdf", "png"):
-        path = out / f"{source.stem}.{fmt}"
-        # A failed conversion must not certify an old artifact.
-        temp = out / f".{source.stem}.render.{fmt}"
-        temp.unlink(missing_ok=True)
-        if shutil.which("rsvg-convert"):
-            subprocess.run(["rsvg-convert", "-f", fmt, "-o", str(temp), str(source)], check=True)
-        elif shutil.which("inkscape"):
-            subprocess.run(["inkscape", str(source), f"--export-filename={temp}"], check=True)
-        else:
-            import cairosvg
-            getattr(cairosvg, f"svg2{fmt}")(url=str(source), write_to=str(temp))
-        magic = b"%PDF-" if fmt == "pdf" else bytes.fromhex("89504e470d0a1a0a")
-        with temp.open("rb") as stream:
-            if stream.read(len(magic)) != magic:
-                raise ValueError(f"Invalid {fmt}")
-        temp.replace(path)
-        result["exports"].append(path.name)
+    from delivery import render_pair
+    engine,failures=render_pair(source,out)
+    result.update(exports=[source.stem+'.pdf',source.stem+'.png'],renderer=engine,prior_attempts=failures)
     return result
 
 

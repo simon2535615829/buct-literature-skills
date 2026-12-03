@@ -28,6 +28,10 @@ def main():
     case=json.loads(casepath.read_text(encoding='utf-8-sig')) if casepath.is_file() else {}
     target=' '.join(str(case.get(k,'')) for k in ('focal_measure','biological_focus'))
     print('Source target:', target,'\nDeclared quantitative source:',case.get('quantitative_source',''))
+    if args.mode=='pathway' and case.get('quantitative_source'):
+        from table_rows import preview
+        work=Path('/app/work')
+        preview(args.input,str(case['quantitative_source']),work/'source-table.json' if work.is_dir() else None)
     paths=sorted(p for p in args.input.rglob('*') if p.suffix.lower() in ('.xml','.jats','.nxml'))
     for source in paths:
         try: rows=list(sections(source))
@@ -37,6 +41,8 @@ def main():
             print(label,source.name)
             for i,loc,p in rank_passages(rows,args.query or target,scope,limit):
                 print(f'[{i}: {loc}] {p[:1150]}'+(' [read remainder in source]' if len(p)>1150 else ''))
+        if args.mode=='pathway' and case.get('quantitative_source'):
+            print("For a matrix, execute python /skills/weekly-skill/scripts/matrix.py --table TABLE --rows ROWS --columns COLS --title TITLE --context CONTEXT --interpretation READING --locator SOURCE using the table keys above. This draws and verifies the files in one step. For custom SVGs run finish.py before DONE. Next select the named groups/rows/columns and draw the actual output. For observed profiles or signed correlations, write the plan from SKILL.md and run python /skills/weekly-skill/scripts/table_figure.py /app/work/plan.json. Inspect the exported files before finishing.")
         return
     print('No readable JATS body. Read the numbered original text or render the source PDF for the exact methods/results and figure caption.')
 if __name__=='__main__':main()
