@@ -5,6 +5,18 @@ description: 按指令生成或修改学术 PPT 的具体页面和对象，保�
 
 # 学术 PPT 生成与编辑
 
+## 已有原生图表定点改数
+
+读 case.json、原表和修改指令，按实际系列、类别、页号和旧值运行下例。这个入口一次完成图表缓存与内嵌工作表的定点修改、重新开档核验和 PDF 导出，还可同步备注、写出处与交付清单。直接使用本机已有的 python-pptx/lxml；不需要 openpyxl。以下路径和名称用本题材料替换：
+
+```bash
+python /skills/weekly-skill/scripts/chart_edit.py /input/starting.pptx /input/data.csv /app/output/talk.pptx --page 2 --series '实际系列' --category '实际类别' --old '旧数' --locator '原论文表号及行列' --notes-old '备注中的原数字' --pdf /app/output/talk.pdf --evidence /app/output/source-map.json --case /input/case.json --result /app/output/result.json
+```
+
+源表首列默认为分类，系列对应同名列；异名可指定 --csv-category、--csv-series。不要求修改备注时省略 --notes-old。若无 CSV，按纸面核到的值给 deck.py apply 的 edits 指定 page、shape_id、series、category、from、to，然后使用 deck.py render 导出。根据实际案例补齐 result.json 的其他必交字段。
+
+柱图有负值时要在最终 PDF 找零刻度和目标柱，检查端点落在哪一侧。部分 LibreOffice 版本会把 invertIfNegative 打开的负值当作绝对值绘制；系列省略该标志也可能触发。deck.py render 仅在导出临时副本中关闭相关标志，保留交付 PPTX 及其原始样式。存在显式负值专色时还要核对配色。重新读取 PPTX 的系列、工作簿、其他数、备注与锁定页。若页面仍有符号或成品路径错误，修正后再交。
+
 ## 接手案例
 
 读取 `/input/case.json`、实际的 `task.md` 和其中引用的全部相关附件。确认任务是新建、定点修改还是适配，列出指定成品、固定约束和 `output_contract` 的原字段。检查 `environment/resources.yaml` 中可用工具。文件名或领域标签只用于找文件。论文从原 PDF 的页、图表、图注或正文定位，有扫描页就实际渲染并识读。工作文件放 `/app/work`。先做出一版有来源的主成品，再在预算内修正。

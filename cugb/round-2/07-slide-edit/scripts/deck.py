@@ -99,6 +99,9 @@ def apply_edit(prs, change):
         frame = slide.notes_slide.notes_text_frame
     else:
         shape = next(s for s in slide.shapes if s.shape_id == change["shape_id"])
+        if shape.has_chart:
+            from chart_value import chart_value
+            return chart_value(shape.chart,change,replace=True)
         if "cell" in change:
             r,c = change["cell"]
             frame = shape.table.cell(r,c).text_frame
@@ -168,9 +171,13 @@ def render(path, out):
     out.mkdir(parents=True, exist_ok=True)
     with tempfile.TemporaryDirectory() as temp:
         root = Path(temp)
+        from signed_export import rendering_copy
+        source=root/"input"/path.name
+        source.parent.mkdir()
+        rendering_copy(path,source)
         subprocess.run([office, "-env:UserInstallation="+(root/"profile").as_uri(),
                         "--headless", "--convert-to", "pdf", "--outdir", str(root),
-                        str(path.resolve())], check=True, timeout=120)
+                        str(source.resolve())], check=True, timeout=120)
         result = root/(path.stem+".pdf")
         if not result.is_file() or not result.read_bytes().startswith(b"%PDF"):
             raise RuntimeError("Fresh PDF export missing")
