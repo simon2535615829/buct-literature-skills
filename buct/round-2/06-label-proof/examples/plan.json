@@ -1,0 +1,26 @@
+{
+  "figures": [
+    {
+      "input": "source.svg",
+      "output": "bilingual.svg",
+      "changes": [
+        {
+          "id": "rate",
+          "before": "Rate (um/s)",
+          "target": "速率（μm/s）Rate (μm/s)",
+          "lines": [
+            "速率（μm/s）",
+            "Rate (μm/s)"
+          ],
+          "x": 314,
+          "y": 68,
+          "leading": 31,
+          "style": {
+            "font-family": "Noto Sans CJK SC",
+            "font-size": 22
+          }
+        }
+      ]
+    }
+  ]
+}

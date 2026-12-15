@@ -1,0 +1,8 @@
+id,arm,time,force
+p1,A,1,1
+p2,A,2,2
+p3,A,3,3
+p4,B,4,4
+p5,B,5,6
+p6,B,6,8
+p7,B,7,NA

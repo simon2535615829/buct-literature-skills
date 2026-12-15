@@ -1,0 +1,31 @@
+{
+  "key": [
+    "id",
+    "analyte"
+  ],
+  "columns": [
+    "analyte",
+    "value",
+    "unit"
+  ],
+  "normalize": [
+    "id"
+  ],
+  "fold": [
+    "id"
+  ],
+  "missing": {
+    "": "absent",
+    "ND": "not detected"
+  },
+  "metrics": {
+    "mass": {
+      "factors": {
+        "μg": "0.001",
+        "mg": "1"
+      },
+      "target": "mg",
+      "min": "0"
+    }
+  }
+}

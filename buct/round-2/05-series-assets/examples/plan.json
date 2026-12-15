@@ -1,0 +1,67 @@
+{
+  "roles": {
+    "sensor": {
+      "asset": "probe.svg"
+    },
+    "panel": {
+      "style": {
+        "fill": "#dcf0ec"
+      }
+    },
+    "title": {
+      "style": {
+        "font-family": "sans-serif",
+        "font-size": "20",
+        "fill": "#14383c"
+      }
+    }
+  },
+  "figures": [
+    {
+      "input": "source.svg",
+      "output": "source-unified.svg",
+      "expected": {
+        "sensor": 1,
+        "panel": 1,
+        "title": 1
+      },
+      "changes": [
+        {
+          "id": "probe",
+          "role": "sensor"
+        },
+        {
+          "id": "well",
+          "role": "panel"
+        },
+        {
+          "id": "rate",
+          "role": "title"
+        }
+      ]
+    },
+    {
+      "input": "next.svg",
+      "output": "next-unified.svg",
+      "expected": {
+        "sensor": 1,
+        "panel": 1,
+        "title": 1
+      },
+      "changes": [
+        {
+          "id": "probe",
+          "role": "sensor"
+        },
+        {
+          "id": "well",
+          "role": "panel"
+        },
+        {
+          "id": "rate",
+          "role": "title"
+        }
+      ]
+    }
+  ]
+}
