@@ -1,0 +1,103 @@
+{
+  "roles": {
+    "sensor": {
+      "asset": "probe.svg"
+    },
+    "panel": {
+      "style": {
+        "fill": "#dcf0ec"
+      }
+    },
+    "title": {
+      "style": {
+        "font-family": "sans-serif",
+        "font-size": "20",
+        "fill": "#14383c"
+      }
+    }
+  },
+  "figures": [
+    {
+      "input": "source.svg",
+      "output": "source-unified.svg",
+      "expected": {
+        "sensor": 1,
+        "panel": 1,
+        "title": 1
+      },
+      "changes": [
+        {
+          "id": "probe",
+          "role": "sensor",
+          "allowed_px": [
+            24,
+            45,
+            84,
+            105
+          ]
+        },
+        {
+          "id": "well",
+          "role": "panel",
+          "allowed_px": [
+            170,
+            20,
+            458,
+            130
+          ]
+        },
+        {
+          "id": "rate",
+          "role": "title",
+          "allowed_px": [
+            182,
+            28,
+            446,
+            122
+          ]
+        }
+      ]
+    },
+    {
+      "input": "next.svg",
+      "output": "next-unified.svg",
+      "expected": {
+        "sensor": 1,
+        "panel": 1,
+        "title": 1
+      },
+      "changes": [
+        {
+          "id": "probe",
+          "role": "sensor",
+          "allowed_px": [
+            24,
+            45,
+            84,
+            105
+          ]
+        },
+        {
+          "id": "well",
+          "role": "panel",
+          "allowed_px": [
+            170,
+            20,
+            458,
+            130
+          ]
+        },
+        {
+          "id": "rate",
+          "role": "title",
+          "allowed_px": [
+            182,
+            28,
+            446,
+            122
+          ]
+        }
+      ]
+    }
+  ]
+}
