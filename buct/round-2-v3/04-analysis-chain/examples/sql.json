@@ -1,0 +1,34 @@
+{
+  "group": "arm",
+  "y": "force",
+  "ylabel": "Force (N)",
+  "missing": [
+    "",
+    "NA"
+  ],
+  "order": [
+    "A",
+    "B"
+  ],
+  "method": "welch",
+  "title": "Independent specimens",
+  "interpretation_limit": "Synthetic independent samples. No causal inference.",
+  "plot": "mean_ci",
+  "diagnostics": true,
+  "sql": "select * from observations order by id",
+  "mirror_csv": "source.csv",
+  "compare_columns": [
+    "id",
+    "arm",
+    "time",
+    "force"
+  ],
+  "numeric_columns": [
+    "time",
+    "force"
+  ],
+  "mirror_null": [
+    "",
+    "NA"
+  ]
+}

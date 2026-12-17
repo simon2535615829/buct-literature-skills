@@ -1,0 +1,8 @@
+id,analyte,value,unit
+ S1 ,mass,2000,μg
+s1,mass,2,mg
+s2,mass,0,mg
+s3,mass,ND,mg
+s4,mass,2,mg
+s4,mass,3,mg
+s5,mass,-9,mg

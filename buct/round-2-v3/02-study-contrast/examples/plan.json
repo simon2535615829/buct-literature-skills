@@ -1,0 +1,18 @@
+{
+  "group": "arm",
+  "y": "force",
+  "ylabel": "Force (N)",
+  "missing": [
+    "",
+    "NA"
+  ],
+  "order": [
+    "A",
+    "B"
+  ],
+  "method": "welch",
+  "title": "Independent specimens",
+  "interpretation_limit": "Synthetic independent samples. No causal inference.",
+  "diagnostics": true,
+  "posthoc": true
+}
